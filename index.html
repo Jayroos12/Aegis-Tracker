@@ -1,3 +1,25 @@
+You are totally right. When I gave you the code to copy and paste into GitHub, I gave you the stripped-down placeholder version instead of the full retro Dota 2 version we built earlier.
+
+Here is the correct code that includes the 2-bit retro font, the Hero level system, the Quest Board, and the Secret Shop.
+
+1. **Open the file:**
+In your GitHub repository, click on your `index.html` file to view it.
+
+
+2. **Edit the code:**
+Click the pencil icon (✏️) in the top right corner of the code box to edit the file.
+
+
+3. **Replace everything:**
+Delete all the old code inside the editor, and paste this new code below in its place.
+
+
+4. **Save the changes:**
+Click the green **Commit changes...** button at the top right.
+*Verification:* Wait about 1 to 2 minutes, then refresh the live link on your phone. You will see the new 2-bit interface load in.
+
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,174 +27,297 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Aegis Tracker</title>
   <link rel="manifest" href="manifest.json">
+  <!-- Importing a 2-bit pixel font for the retro Dota 2 vibe -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
-    /* Dota 2 Crownfall Theme Styles */
     :root {
-      --bg-color: #121212;
-      --panel-bg: #1e2328;
-      --gold: #cda34f;
-      --gold-hover: #e5b95f;
-      --text-main: #a3b2c2;
-      --border-color: #3b434a;
+      --bg-color: #0d1015;
+      --panel-bg: #1c2128;
+      --border-color: #3e4a59;
+      --gold: #f1c40f;
+      --text-main: #b0c4de;
+      --accent-green: #2ecc71;
+      --accent-blue: #3498db;
+      --accent-red: #e74c3c;
     }
     
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
     }
 
-    body { 
+    body {
       margin: 0; 
       padding: 0; 
       background-color: var(--bg-color); 
-      color: var(--text-main); 
-      font-family: 'Courier New', Courier, monospace; /* Pixel-art vibe */
+      color: var(--text-main);
+      font-family: 'Press Start 2P', monospace; 
+      font-size: 10px;
       display: flex; 
       flex-direction: column; 
       height: 100dvh; 
       overflow: hidden;
     }
 
-    header { 
-      background: var(--panel-bg); 
-      padding: 20px; 
-      text-align: center; 
-      border-bottom: 2px solid var(--border-color); 
-      box-shadow: 0 4px 6px rgba(0,0,0,0.5);
-      z-index: 10;
-    }
-
-    h1 { margin: 0; color: #fff; font-size: 24px; text-transform: uppercase; letter-spacing: 2px; }
-    
-    .gold-balance {
-      font-size: 18px;
-      margin-top: 10px;
-      color: var(--gold);
-      font-weight: bold;
-    }
-
-    main { 
-      flex: 1; 
+    header {
+      background: linear-gradient(180deg, #1a222b, var(--panel-bg));
       padding: 15px; 
-      overflow-y: auto; 
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
+      border-bottom: 4px solid var(--border-color);
     }
 
-    .card { 
-      background: var(--panel-bg); 
-      padding: 20px; 
-      border-radius: 8px; 
-      border: 1px solid var(--border-color); 
-      box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    h1 { 
+      margin: 0 0 15px 0; 
+      color: #fff; 
+      font-size: 14px; 
+      text-align: center;
+      text-shadow: 2px 2px #000; 
+      letter-spacing: 1px;
     }
 
-    h3 { margin-top: 0; color: #fff; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
-
-    .quest-item, .reward-item {
-      display: flex;
-      justify-content: space-between;
+    .hero-panel {
+      display: flex; 
+      justify-content: space-between; 
       align-items: center;
-      padding: 15px 0;
-      border-bottom: 1px dashed var(--border-color);
-    }
-
-    .quest-item:last-child, .reward-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .amount { color: var(--gold); font-weight: bold; }
-
-    button { 
-      background: var(--border-color); 
-      color: var(--gold); 
-      border: 1px solid var(--gold); 
-      padding: 10px 15px; 
-      font-family: inherit;
-      font-weight: bold; 
+      background: #000; 
+      padding: 12px; 
       border-radius: 4px; 
+      border: 2px solid var(--border-color);
+    }
+
+    .hero-info { 
+      display: flex; 
+      align-items: center; 
+      gap: 12px; 
+    }
+
+    .hero-sprite { 
+      font-size: 28px; 
+      filter: drop-shadow(2px 2px 0px #333);
+    }
+
+    .stats { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 8px; 
+    }
+
+    .level { color: var(--accent-blue); font-size: 12px; }
+    .gold-text { color: var(--gold); font-size: 12px; }
+
+    .exp-container { 
+      background: #222; 
+      height: 8px; 
+      width: 100%; 
+      margin-top: 10px; 
+      border: 1px solid #555; 
+    }
+    
+    .exp-bar { 
+      background: var(--accent-blue); 
+      height: 100%; 
+      width: 0%; 
+      transition: width 0.4s ease-out; 
+    }
+
+    main {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 15px; 
+      display: flex; 
+      flex-direction: column; 
+      gap: 20px;
+    }
+
+    .board {
+      background: var(--panel-bg); 
+      border: 3px solid var(--border-color); 
+      border-radius: 6px; 
+      padding: 15px;
+      box-shadow: 4px 4px 0px #000;
+    }
+
+    .board h2 { 
+      color: #fff; 
+      font-size: 12px; 
+      margin-top: 0; 
+      border-bottom: 2px dashed var(--border-color); 
+      padding-bottom: 12px; 
+      margin-bottom: 15px; 
+      text-shadow: 1px 1px #000; 
+    }
+
+    .item-list { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 12px; 
+    }
+
+    .item {
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+      background: #11151a; 
+      padding: 12px; 
+      border: 1px solid #2a323d; 
+      border-radius: 4px;
+    }
+
+    .item-details { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 8px; 
+      line-height: 1.4; 
+    }
+
+    .item-title { color: #fff; font-size: 9px; }
+    .item-desc { color: #7f8c8d; font-size: 7px; line-height: 1.6; }
+
+    button {
+      background: #2c3e50; 
+      color: #fff; 
+      border: 2px solid var(--border-color);
+      padding: 10px; 
+      font-family: 'Press Start 2P', monospace; 
+      font-size: 8px;
       cursor: pointer; 
-      transition: all 0.2s;
+      border-radius: 4px; 
+      text-shadow: 1px 1px #000;
     }
 
-    button:hover {
-      background: var(--gold);
-      color: var(--bg-color);
-    }
+    button:active { transform: translateY(2px); box-shadow: none; }
+    
+    .btn-quest { color: var(--accent-green); border-color: var(--accent-green); }
+    .btn-quest:hover { background: #0f3a1f; }
+    
+    .btn-shop { color: var(--accent-red); border-color: var(--accent-red); }
+    .btn-shop:hover { background: #3a0f0f; }
 
-    button:active {
-      transform: scale(0.95);
-    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-color); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); }
   </style>
 </head>
 <body>
+
   <header>
-    <h1>Aegis Tracker</h1>
-    <div class="gold-balance">Current Gold: <span id="total-gold">0</span> 🪙</div>
+    <h1>AEGIS TRACKER</h1>
+    <div class="hero-panel">
+      <div class="hero-info">
+        <!-- 2-bit style placeholders -->
+        <div class="hero-sprite" id="hero-icon">🧙‍♂️</div>
+        <div class="stats">
+          <div class="level">LVL <span id="hero-level">1</span></div>
+          <div class="gold-text"><span id="total-gold">0</span> 🪙</div>
+        </div>
+      </div>
+    </div>
+    <div class="exp-container">
+      <div class="exp-bar" id="exp-bar"></div>
+    </div>
   </header>
   
   <main>
-    <div class="card">
-      <h3>📜 Quest Board (Chores)</h3>
-      <div class="quest-item">
-        <div>
-          <strong>Clean the Kitchen</strong><br>
-          <small>Wipe counters, load dishwasher</small>
+    <div class="board">
+      <h2>📜 Quest Board</h2>
+      <div class="item-list">
+        
+        <div class="item">
+          <div class="item-details">
+            <span class="item-title">Sweep & Mop</span>
+            <span class="item-desc">First floor tiles</span>
+          </div>
+          <button class="btn-quest" onclick="completeQuest(50, 20)">+50 🪙</button>
         </div>
-        <button onclick="claimGold(50)">+50 🪙</button>
-      </div>
-      <div class="quest-item">
-        <div>
-          <strong>Vacuum Living Room</strong><br>
-          <small>Include under the couch</small>
+
+        <div class="item">
+          <div class="item-details">
+            <span class="item-title">Weekly Budget Check</span>
+            <span class="item-desc">Log expenses in sheet</span>
+          </div>
+          <button class="btn-quest" onclick="completeQuest(30, 15)">+30 🪙</button>
         </div>
-        <button onclick="claimGold(30)">+30 🪙</button>
+
       </div>
     </div>
 
-    <div class="card">
-      <h3>🏪 Secret Shop (Rewards)</h3>
-      <div class="reward-item">
-        <div>
-          <strong>Pick the Movie</strong><br>
-          <small>Choose tonight's film</small>
+    <div class="board">
+      <h2>🏪 Secret Shop</h2>
+      <div class="item-list">
+        
+        <div class="item">
+          <div class="item-details">
+            <span class="item-title">Movie Night Pick</span>
+            <span class="item-desc">Choose tonight's film</span>
+          </div>
+          <button class="btn-shop" onclick="spendGold(100)">-100 🪙</button>
         </div>
-        <button onclick="spendGold(100)">-100 🪙</button>
-      </div>
-      <div class="reward-item">
-        <div>
-          <strong>Cheat Meal</strong><br>
-          <small>Order takeout of choice</small>
+
+        <div class="item">
+          <div class="item-details">
+            <span class="item-title">Cheat Meal</span>
+            <span class="item-desc">Order takeout</span>
+          </div>
+          <button class="btn-shop" onclick="spendGold(250)">-250 🪙</button>
         </div>
-        <button onclick="spendGold(300)">-300 🪙</button>
+
       </div>
     </div>
   </main>
 
   <script>
-    // Placeholder logic for testing the UI before we connect Firebase
-    let currentGold = 0;
-    const goldDisplay = document.getElementById('total-gold');
+    // State variables
+    let gold = 0;
+    let level = 1;
+    let exp = 0;
+    const expNeeded = 100; // EXP needed to level up
 
-    function claimGold(amount) {
-      currentGold += amount;
-      updateDisplay();
+    const goldUI = document.getElementById('total-gold');
+    const levelUI = document.getElementById('hero-level');
+    const expBar = document.getElementById('exp-bar');
+    const heroIcon = document.getElementById('hero-icon');
+
+    // 2-bit sprite progression as you level up
+    const sprites = ["🧙‍♂️", "🧝‍♀️", "🥷", "🧙‍♀️", "🧛‍♂️"];
+
+    function updateUI() {
+      goldUI.innerText = gold;
+      levelUI.innerText = level;
+      expBar.style.width = (exp / expNeeded) * 100 + "%";
+      
+      // Change sprite based on level (caps at array length)
+      let spriteIndex = Math.min(level - 1, sprites.length - 1);
+      heroIcon.innerText = sprites[spriteIndex];
     }
 
-    function spendGold(amount) {
-      if (currentGold >= amount) {
-        currentGold -= amount;
-        updateDisplay();
+    function completeQuest(goldReward, expReward) {
+      gold += goldReward;
+      exp += expReward;
+
+      // Handle level up
+      if (exp >= expNeeded) {
+        level++;
+        exp = exp - expNeeded; // Carry over remaining EXP
+        alert("LEVEL UP! You are now level " + level);
+      }
+      
+      updateUI();
+    }
+
+    function spendGold(cost) {
+      if (gold >= cost) {
+        gold -= cost;
+        updateUI();
+        alert("Item purchased from the Secret Shop!");
       } else {
         alert("Not enough Gold! Complete more quests.");
       }
     }
 
-    function updateDisplay() {
-      goldDisplay.textContent = currentGold;
-    }
+    // Initialize UI
+    updateUI();
   </script>
 </body>
 </html>
+
+```
