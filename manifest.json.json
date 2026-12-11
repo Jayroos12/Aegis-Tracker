@@ -1,0 +1,17 @@
+{
+  "name": "Aegis Tracker",
+  "short_name": "Aegis",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#d4af37",
+  "description": "Dota 2 themed chore and budget tracker",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/5260/5260498.png", 
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
