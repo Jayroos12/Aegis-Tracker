@@ -1,367 +1,542 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Aegis Tracker</title>
-  <link rel="manifest" href="manifest.json">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-color: #0d1015;
-      --panel-bg: #1c2128;
-      --border-color: #3e4a59;
-      --gold: #f1c40f;
-      --text-main: #b0c4de;
-      --accent-green: #2ecc71;
-      --accent-blue: #3498db;
-      --accent-red: #e74c3c;
-    }
-    
-    * { 
-      box-sizing: border-box; 
-      -webkit-tap-highlight-color: transparent; 
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17131a">
+<title>Aegis Tracker · Couple Quest</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --bg:#100e14;--panel:#1c1820;--panel2:#251d22;--gold:#e8c17e;--gold2:#b98745;
+  --red:#8d302c;--muted:#b7a48f;--line:#59432f;--text:#f4e8d6;--green:#a9c982;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#30202a 0,#100e14 58%);color:var(--text);font:15px/1.5 Georgia,serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--gold2);background:linear-gradient(#8d342d,#5c211f);color:#fff1d9;padding:9px 13px;border-radius:8px;font-weight:bold}
+button:hover{filter:brightness(1.15)}
+button.secondary{background:#29232a;border-color:#69513a;color:var(--gold)}
+button.danger{background:#382126;border-color:#8e4141;color:#f5b7b1}
+button.sm{padding:6px 10px;font-size:12px}
+button:disabled{opacity:.45;cursor:not-allowed}
 
-    body {
-      margin: 0; 
-      padding: 0; 
-      background-color: var(--bg-color); 
-      color: var(--text-main);
-      font-family: 'Press Start 2P', monospace; 
-      font-size: 10px;
-      display: flex; 
-      flex-direction: column; 
-      height: 100dvh; 
-      overflow: hidden;
-    }
+header{border-bottom:1px solid var(--line);background:#17131aef;position:sticky;top:0;z-index:3;backdrop-filter:blur(10px)}
+.top{max-width:1200px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}
+.crest{width:44px;height:44px;border:2px solid var(--gold2);border-radius:12px;background:linear-gradient(135deg,#9c352c,#321c25);display:grid;place-items:center;font-size:24px;color:var(--gold)}
+h1{font-size:20px;letter-spacing:2px;margin:0;color:var(--gold)}
+.tag{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:1px}
 
-    header {
-      background: linear-gradient(180deg, #1a222b, var(--panel-bg));
-      padding: 15px; 
-      border-bottom: 4px solid var(--border-color);
-    }
+.wrap{max-width:1200px;margin:24px auto;padding:0 20px}
+.hero{border:1px solid var(--line);border-radius:16px;padding:22px;background:linear-gradient(115deg,#261b25,#17151d 65%,#3b2526);display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:18px}
+.hero h2{font-size:clamp(24px,4vw,36px);color:var(--gold);margin:0 0 6px}
+.hero p{margin:0;color:var(--muted)}
+.rolebox{min-width:220px}
 
-    h1 { 
-      margin: 0 0 15px 0; 
-      color: #fff; 
-      font-size: 14px; 
-      text-align: center;
-      text-shadow: 2px 2px #000; 
-      letter-spacing: 1px;
-    }
+select,input{width:100%;padding:10px;background:#120f15;color:var(--text);border:1px solid var(--line);border-radius:7px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat,.card{background:linear-gradient(145deg,#241e26,#19161d);border:1px solid var(--line);border-radius:12px;padding:15px}
+.stat b{display:block;font-size:25px;color:var(--gold)}
+.stat span,.muted{color:var(--muted);font-size:13px}
 
-    .hero-panel {
-      display: flex; 
-      justify-content: space-between; 
-      align-items: center;
-      background: #000; 
-      padding: 12px; 
-      border-radius: 4px; 
-      border: 2px solid var(--border-color);
-    }
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button{background:#211c23;border-color:#57432f;color:var(--muted)}
+.tabs button.active{background:#71302b;color:#fff1d9;border-color:var(--gold2)}
 
-    .hero-info { 
-      display: flex; 
-      align-items: center; 
-      gap: 12px; 
-    }
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.85fr);gap:16px}
+.stack{display:grid;gap:12px;align-content:start}
+.section-title{color:var(--gold);font-size:20px;margin:0 0 10px}
 
-    .hero-sprite { 
-      font-size: 28px; 
-      filter: drop-shadow(2px 2px 0px #333);
-    }
+.task{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.task h3{margin:0 0 4px;font-size:17px}
+.task p{margin:0;color:var(--muted);font-size:13px}
+.task-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 
-    .stats { 
-      display: flex; 
-      flex-direction: column; 
-      gap: 8px; 
-    }
+.pill{font:11px Arial,sans-serif;border:1px solid var(--line);border-radius:20px;padding:4px 9px;color:var(--gold);white-space:nowrap}
+.pill.pending{color:#f0c477;border-color:#8b693b}
+.pill.done{color:var(--green);border-color:#526d43}
+.pill.sync{color:var(--green);border-color:#526d43;background:#1b2618}
 
-    .level { color: var(--accent-blue); font-size: 12px; }
-    .gold-text { color: var(--gold); font-size: 12px; }
+form{display:grid;gap:9px}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+.notice{padding:11px 14px;background:#263022;border:1px solid #66764b;border-radius:8px;color:#e1edce;margin:0 0 14px}
 
-    .exp-container { 
-      background: #222; 
-      height: 8px; 
-      width: 100%; 
-      margin-top: 10px; 
-      border: 1px solid #555; 
-    }
-    
-    .exp-bar { 
-      background: var(--accent-blue); 
-      height: 100%; 
-      width: 0%; 
-      transition: width 0.4s ease-out; 
-    }
+.reward{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reward strong{color:var(--gold)}
+.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+footer{text-align:center;color:#9e8874;padding:28px 10px;font-size:12px;letter-spacing:1px}
 
-    main {
-      flex: 1; 
-      overflow-y: auto; 
-      padding: 15px; 
-      display: flex; 
-      flex-direction: column; 
-      gap: 20px;
-    }
-
-    .board {
-      background: var(--panel-bg); 
-      border: 3px solid var(--border-color); 
-      border-radius: 6px; 
-      padding: 15px;
-      box-shadow: 4px 4px 0px #000;
-    }
-
-    .board h2 { 
-      color: #fff; 
-      font-size: 12px; 
-      margin-top: 0; 
-      border-bottom: 2px dashed var(--border-color); 
-      padding-bottom: 12px; 
-      margin-bottom: 15px; 
-      text-shadow: 1px 1px #000; 
-    }
-
-    .item-list { 
-      display: flex; 
-      flex-direction: column; 
-      gap: 12px; 
-    }
-
-    .item {
-      display: flex; 
-      justify-content: space-between; 
-      align-items: center;
-      background: #11151a; 
-      padding: 12px; 
-      border: 1px solid #2a323d; 
-      border-radius: 4px;
-    }
-
-    .item-details { 
-      display: flex; 
-      flex-direction: column; 
-      gap: 8px; 
-      line-height: 1.4; 
-    }
-
-    .item-title { color: #fff; font-size: 9px; }
-    .item-desc { color: #7f8c8d; font-size: 7px; line-height: 1.6; }
-
-    .delete-btn {
-      color: var(--accent-red);
-      cursor: pointer;
-      margin-left: 8px;
-    }
-
-    button {
-      background: #2c3e50; 
-      color: #fff; 
-      border: 2px solid var(--border-color);
-      padding: 10px; 
-      font-family: 'Press Start 2P', monospace; 
-      font-size: 8px;
-      cursor: pointer; 
-      border-radius: 4px; 
-      text-shadow: 1px 1px #000;
-    }
-
-    button:active { transform: translateY(2px); box-shadow: none; }
-    
-    .btn-quest { color: var(--accent-green); border-color: var(--accent-green); }
-    .btn-quest:hover { background: #0f3a1f; }
-    
-    .btn-shop { color: var(--accent-red); border-color: var(--accent-red); }
-    .btn-shop:hover { background: #3a0f0f; }
-
-    .btn-add {
-      width: 100%;
-      background: transparent;
-      color: #7f8c8d;
-      border: 2px dashed var(--border-color);
-      padding: 12px;
-      margin-top: 15px;
-    }
-    .btn-add:hover {
-      background: #11151a;
-      color: #fff;
-      border-color: #fff;
-    }
-
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg-color); }
-    ::-webkit-scrollbar-thumb { background: var(--border-color); }
-  </style>
+@media(max-width:760px){
+  .wrap{padding:0 12px;margin:14px auto}
+  .top{padding:12px}
+  .hero{display:block}
+  .rolebox{margin-top:15px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .layout{grid-template-columns:1fr}
+  .task,.reward{align-items:flex-start;flex-direction:column}
+  .task-actions{justify-content:flex-start;margin-top:8px}
+  .hero h2{font-size:26px}
+}
+</style>
 </head>
 <body>
 
-  <header>
-    <h1>AEGIS TRACKER</h1>
-    <div class="hero-panel">
-      <div class="hero-info">
-        <div class="hero-sprite" id="hero-icon">🧙‍♂️</div>
-        <div class="stats">
-          <div class="level">LVL <span id="hero-level">1</span></div>
-          <div class="gold-text"><span id="total-gold">0</span> 🪙</div>
+<header>
+  <div class="top">
+    <div class="brand">
+      <div class="crest">⚔</div>
+      <div>
+        <h1>COUPLE QUEST</h1>
+        <div class="tag">AEGIS TRACKER · SHARED ADVENTURE</div>
+      </div>
+    </div>
+    <div id="syncStatus" class="pill">Connecting...</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h2 id="greeting">Welcome, Adventurer</h2>
+      <p>Turn everyday chores into epic quests. Earn Gold, gain XP, claim rewards.</p>
+    </div>
+    <div class="rolebox">
+      <label for="role">CURRENT ROLE (THIS DEVICE)</label>
+      <select id="role">
+        <option value="giver">Wife · Quest Giver</option>
+        <option value="adventurer">Husband · Adventurer</option>
+      </select>
+    </div>
+  </section>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <section class="stats">
+    <div class="stat"><b id="gold">0</b><span>Available Gold</span></div>
+    <div class="stat"><b id="xp">0</b><span>Total XP</span></div>
+    <div class="stat"><b id="level">1</b><span>Adventurer Level</span></div>
+    <div class="stat"><b id="approved">0</b><span>Approved Quests</span></div>
+  </section>
+
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;gap:8px">
+      <strong style="color:var(--gold)">Adventurer Progress</strong>
+      <span class="muted" id="progressText">0 / 250 XP</span>
+    </div>
+    <div style="height:9px;background:#45322b;border-radius:20px;margin-top:9px;overflow:hidden">
+      <div id="progress" style="height:100%;width:0%;background:linear-gradient(90deg,#b98745,#f1d18e);transition:width .35s ease"></div>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="active" data-tab="home">Home</button>
+    <button data-tab="quests">Quest Board</button>
+    <button data-tab="rewards">Reward Shop</button>
+    <button data-tab="history">Chronicle</button>
+  </nav>
+
+  <div id="view"><div class="empty">Connecting to Firebase...</div></div>
+
+  <footer>✦ A LITTLE EFFORT TODAY, A BIGGER ADVENTURE TOMORROW. ✦</footer>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+import { getDatabase, ref, onValue, set, push, update, remove } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAWQK4MPR1tmjhmZxmFkwFT_1wSWUue5v8",
+  authDomain: "aegis-tracker-7f392.firebaseapp.com",
+  databaseURL: "https://aegis-tracker-7f392-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "aegis-tracker-7f392",
+  storageBucket: "aegis-tracker-7f392.firebasestorage.app",
+  messagingSenderId: "1008546466862",
+  appId: "1:1008546466862:web:8e1eab314bbf8752d1e3bf",
+  measurementId: "G-KPXVRHDQKW"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const rootRef = ref(db, "coupleQuest");
+
+const seedData = {
+  stats: { gold: 250, xp: 120 },
+  tasks: {
+    t1: { name: "Clean the bedroom", description: "Keep our living quarters tidy.", reward: 50, xp: 25, due: "Today · 7:00 PM", status: "active", createdAt: 1 },
+    t2: { name: "Do the laundry", description: "Wash, dry, and fold the clothes.", reward: 75, xp: 35, due: "Tomorrow · 9:00 AM", status: "submitted", createdAt: 2 },
+    t3: { name: "Wash the dishes", description: "Clear the kitchen after dinner.", reward: 50, xp: 25, due: "Today · 9:00 PM", status: "active", createdAt: 3 },
+    t4: { name: "Organize the storage room", description: "Sort the boxes and organize everything.", reward: 150, xp: 75, due: "Sunday · 6:00 PM", status: "approved", createdAt: 4 }
+  },
+  rewards: {
+    r1: { name: "One Hour Gaming", description: "One uninterrupted hour of gaming.", cost: 100, icon: "🎮" },
+    r2: { name: "Choose Our Dinner", description: "Pick tonight's dinner.", cost: 150, icon: "🍲" },
+    r3: { name: "Skip One Chore", description: "One-time chore exemption.", cost: 200, icon: "🛡️" },
+    r4: { name: "Special Date Night", description: "Your partner plans a date.", cost: 500, icon: "🌹" }
+  },
+  redeemed: {}
+};
+
+let state = { stats: { gold: 0, xp: 0 }, tasks: [], rewards: [], redeemed: [] };
+let role = localStorage.getItem("coupleQuestRole") || "giver";
+let tab = "home";
+const $ = id => document.getElementById(id);
+$("role").value = role;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function msg(s) {
+  $("notice").textContent = s;
+  $("notice").hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Listen to Firebase Realtime Database
+onValue(rootRef, (snapshot) => {
+  const syncEl = $("syncStatus");
+  syncEl.textContent = "● Live Sync";
+  syncEl.classList.add("sync");
+
+  if (!snapshot.exists()) {
+    set(rootRef, seedData);
+    return;
+  }
+
+  const val = snapshot.val() || {};
+  state.stats = val.stats || { gold: 0, xp: 0 };
+  state.tasks = Object.entries(val.tasks || {})
+    .map(([id, t]) => ({ id, ...t }))
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  state.rewards = Object.entries(val.rewards || {})
+    .map(([id, r]) => ({ id, ...r }));
+  state.redeemed = Object.entries(val.redeemed || {})
+    .map(([id, r]) => ({ id, ...r }))
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  render();
+}, (err) => {
+  $("syncStatus").textContent = "Sync Error";
+  msg("Firebase error: " + err.message);
+});
+
+// Quest actions
+window.submitTask = (id) => {
+  update(ref(db, `coupleQuest/tasks/${id}`), { status: "submitted" });
+  msg("Quest submitted! Waiting for the Quest Giver's approval.");
+};
+
+window.approveTask = (id) => {
+  const t = state.tasks.find(x => x.id === id);
+  if (!t || t.status !== "submitted") return;
+  update(ref(db, `coupleQuest/tasks/${id}`), { status: "approved" });
+  set(ref(db, "coupleQuest/stats"), {
+    gold: (state.stats.gold || 0) + Number(t.reward || 0),
+    xp: (state.stats.xp || 0) + Number(t.xp || 0)
+  });
+  msg(`Quest approved! ${t.reward} Gold and ${t.xp} XP awarded.`);
+};
+
+window.returnTask = (id) => {
+  update(ref(db, `coupleQuest/tasks/${id}`), { status: "active" });
+  msg("Quest returned to the Adventurer for another attempt.");
+};
+
+window.editTask = (id) => {
+  const t = state.tasks.find(x => x.id === id);
+  if (!t) return;
+  const name = prompt("Edit quest title:", t.name);
+  if (name === null || !name.trim()) return;
+  const description = prompt("Edit description:", t.description || "");
+  if (description === null) return;
+  const reward = parseInt(prompt("Edit Gold reward:", t.reward), 10);
+  if (isNaN(reward) || reward < 0) return;
+  const due = prompt("Edit deadline:", t.due || "No deadline");
+  if (due === null) return;
+
+  update(ref(db, `coupleQuest/tasks/${id}`), {
+    name: name.trim(),
+    description: description.trim(),
+    reward,
+    xp: Math.round(reward / 2),
+    due: due.trim() || "No deadline"
+  });
+  msg("Quest updated.");
+};
+
+window.deleteTask = (id) => {
+  if (!confirm("Delete this quest?")) return;
+  remove(ref(db, `coupleQuest/tasks/${id}`));
+  msg("Quest deleted.");
+};
+
+window.addQuest = (e) => {
+  e.preventDefault();
+  const name = $("questName").value.trim();
+  if (!name) return;
+  const description = $("questDesc").value.trim() || "A new quest from your Quest Giver.";
+  const reward = Number($("questReward").value) || 50;
+  const due = $("questDue").value;
+
+  push(ref(db, "coupleQuest/tasks"), {
+    name,
+    description,
+    reward,
+    xp: Math.round(reward / 2),
+    due,
+    status: "active",
+    createdAt: Date.now()
+  });
+  msg("New quest posted to the Adventurer's board.");
+};
+
+// Reward actions
+window.addReward = (e) => {
+  e.preventDefault();
+  const name = $("rewardName").value.trim();
+  if (!name) return;
+  const description = $("rewardDesc").value.trim() || "Redeemable reward.";
+  const cost = parseInt($("rewardCost").value, 10) || 100;
+  const icon = $("rewardIcon").value.trim() || "🎁";
+
+  push(ref(db, "coupleQuest/rewards"), { name, description, cost, icon });
+  msg(`Added "${name}" to the Reward Shop.`);
+};
+
+window.deleteReward = (id) => {
+  if (!confirm("Remove this reward from the shop?")) return;
+  remove(ref(db, `coupleQuest/rewards/${id}`));
+  msg("Reward removed.");
+};
+
+window.redeem = (id) => {
+  const r = state.rewards.find(x => x.id === id);
+  if (!r) return;
+  if ((state.stats.gold || 0) < r.cost) {
+    msg("Not enough Gold to redeem this reward.");
+    return;
+  }
+  set(ref(db, "coupleQuest/stats"), {
+    gold: state.stats.gold - r.cost,
+    xp: state.stats.xp || 0
+  });
+  push(ref(db, "coupleQuest/redeemed"), {
+    name: r.name,
+    icon: r.icon || "🎁",
+    cost: r.cost,
+    date: new Date().toLocaleDateString(),
+    createdAt: Date.now()
+  });
+  msg(`Reward redeemed: ${r.name}! Your Quest Giver can arrange it.`);
+};
+
+// UI rendering
+function taskCard(t) {
+  const statusLabel = t.status === "submitted" ? "Awaiting approval" : t.status === "approved" ? "Approved" : "Active";
+  let actions = "";
+
+  if (role === "adventurer" && t.status === "active") {
+    actions = `<button onclick="window.submitTask('${t.id}')">Submit for Approval</button>`;
+  }
+  if (role === "giver") {
+    if (t.status === "submitted") {
+      actions += `<button onclick="window.approveTask('${t.id}')">Approve</button><button class="danger" onclick="window.returnTask('${t.id}')">Return</button>`;
+    }
+    if (t.status !== "approved") {
+      actions += `<button class="secondary sm" onclick="window.editTask('${t.id}')">Edit</button>`;
+    }
+    actions += `<button class="danger sm" onclick="window.deleteTask('${t.id}')">Delete</button>`;
+  }
+
+  return `
+    <article class="card task">
+      <div>
+        <h3>${esc(t.name)} <span class="pill ${t.status === "approved" ? "done" : t.status === "submitted" ? "pending" : ""}">${statusLabel}</span></h3>
+        <p>${esc(t.description)} · ${esc(t.due)}</p>
+        <p style="margin-top:7px;color:var(--gold)">◈ ${t.reward} Gold &nbsp; ✦ ${t.xp} XP</p>
+      </div>
+      <div class="task-actions">
+        ${actions || `<span class="muted">${t.status === "submitted" ? "Waiting for Quest Giver" : t.status === "approved" ? "Reward granted" : "Awaiting Adventurer"}</span>`}
+      </div>
+    </article>`;
+}
+
+function questForm() {
+  return `
+    <section class="card">
+      <h2 class="section-title">Issue a New Quest</h2>
+      <form onsubmit="window.addQuest(event)">
+        <div>
+          <label>Quest title</label>
+          <input id="questName" required maxlength="80" placeholder="e.g. Clean the kitchen">
         </div>
-      </div>
-    </div>
-    <div class="exp-container">
-      <div class="exp-bar" id="exp-bar"></div>
-    </div>
-  </header>
-  
-  <main>
-    <div class="board">
-      <h2>📜 Quest Board</h2>
-      <div class="item-list" id="quest-list">
-        <div style="text-align:center; padding:10px; font-size:7px;">Connecting to Firebase...</div>
-      </div>
-      <button class="btn-add" onclick="window.addQuest()">[+] NEW QUEST</button>
-    </div>
-
-    <div class="board">
-      <h2>🏪 Secret Shop</h2>
-      <div class="item-list" id="shop-list">
-        <div style="text-align:center; padding:10px; font-size:7px;">Connecting to Firebase...</div>
-      </div>
-      <button class="btn-add" onclick="window.addShopItem()">[+] NEW REWARD</button>
-    </div>
-  </main>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-    import { getDatabase, ref, push, onValue, remove, set } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyAWQK4MPR1tmjhmZxmFkwFT_1wSWUue5v8",
-      authDomain: "aegis-tracker-7f392.firebaseapp.com",
-      databaseURL: "https://aegis-tracker-7f392-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "aegis-tracker-7f392",
-      storageBucket: "aegis-tracker-7f392.firebasestorage.app",
-      messagingSenderId: "1008546466862",
-      appId: "1:1008546466862:web:8e1eab314bbf8752d1e3bf",
-      measurementId: "G-KPXVRHDQKW"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-
-    let currentGold = 0;
-    let currentLevel = 1;
-    let currentExp = 0;
-    const expNeeded = 100; 
-    const sprites = ["🧙‍♂️", "🧝‍♀️", "🥷", "🧙‍♀️", "🧛‍♂️"];
-
-    onValue(ref(db, 'stats'), (snapshot) => {
-      const data = snapshot.val() || { gold: 0, level: 1, exp: 0 };
-      currentGold = data.gold || 0;
-      currentLevel = data.level || 1;
-      currentExp = data.exp || 0;
-      
-      document.getElementById('total-gold').innerText = currentGold;
-      document.getElementById('hero-level').innerText = currentLevel;
-      document.getElementById('exp-bar').style.width = Math.min((currentExp / expNeeded) * 100, 100) + "%";
-      
-      let spriteIndex = Math.min(currentLevel - 1, sprites.length - 1);
-      document.getElementById('hero-icon').innerText = sprites[spriteIndex];
-    });
-
-    onValue(ref(db, 'quests'), (snapshot) => {
-      const list = document.getElementById('quest-list');
-      list.innerHTML = '';
-      if (!snapshot.exists()) {
-         list.innerHTML = '<div style="text-align:center; padding:10px; font-size:7px; color:#7f8c8d;">No active quests.</div>';
-         return;
-      }
-      snapshot.forEach((child) => {
-        const q = child.val();
-        const id = child.key;
-        list.innerHTML += `
-          <div class="item">
-            <div class="item-details">
-              <span class="item-title">${q.title} <span class="delete-btn" onclick="window.deleteQuest('${id}')">[X]</span></span>
-              <span class="item-desc">${q.desc}</span>
-            </div>
-            <button class="btn-quest" onclick="window.completeQuest('${id}', ${q.reward})">+${q.reward} 🪙</button>
+        <div>
+          <label>Short description</label>
+          <input id="questDesc" maxlength="120" placeholder="e.g. Wipe counters and sweep floor">
+        </div>
+        <div class="formrow">
+          <div>
+            <label>Gold reward</label>
+            <select id="questReward">
+              <option value="25">25 Gold</option>
+              <option value="50" selected>50 Gold</option>
+              <option value="75">75 Gold</option>
+              <option value="100">100 Gold</option>
+              <option value="150">150 Gold</option>
+              <option value="200">200 Gold</option>
+              <option value="300">300 Gold</option>
+            </select>
           </div>
-        `;
-      });
-    });
-
-    onValue(ref(db, 'shop'), (snapshot) => {
-      const list = document.getElementById('shop-list');
-      list.innerHTML = '';
-      if (!snapshot.exists()) {
-         list.innerHTML = '<div style="text-align:center; padding:10px; font-size:7px; color:#7f8c8d;">Shop is empty.</div>';
-         return;
-      }
-      snapshot.forEach((child) => {
-        const item = child.val();
-        const id = child.key;
-        list.innerHTML += `
-          <div class="item">
-            <div class="item-details">
-              <span class="item-title">${item.title} <span class="delete-btn" onclick="window.deleteShopItem('${id}')">[X]</span></span>
-              <span class="item-desc">${item.desc}</span>
-            </div>
-            <button class="btn-shop" onclick="window.spendGold(${item.cost})">-${item.cost} 🪙</button>
+          <div>
+            <label>Deadline</label>
+            <select id="questDue">
+              <option>Today · 7:00 PM</option>
+              <option>Today · 9:00 PM</option>
+              <option>Tomorrow · 9:00 AM</option>
+              <option>Tomorrow · 7:00 PM</option>
+              <option>Sunday · 6:00 PM</option>
+              <option>No deadline</option>
+            </select>
           </div>
-        `;
-      });
-    });
+        </div>
+        <button type="submit">✦ Post Quest</button>
+      </form>
+    </section>`;
+}
 
-    window.addQuest = () => {
-      const title = prompt("Quest Name (e.g. Wash the Car):");
-      if (!title) return;
-      const desc = prompt("Short Description:");
-      const reward = parseInt(prompt("Gold Reward (e.g. 50):")) || 0;
-      push(ref(db, 'quests'), { title, desc, reward });
-    };
+function rewardForm() {
+  return `
+    <section class="card">
+      <h2 class="section-title">Add Shop Reward</h2>
+      <form onsubmit="window.addReward(event)">
+        <div>
+          <label>Reward name</label>
+          <input id="rewardName" required maxlength="60" placeholder="e.g. Movie Night Pick">
+        </div>
+        <div>
+          <label>Description</label>
+          <input id="rewardDesc" maxlength="100" placeholder="e.g. Pick tonight's film & snacks">
+        </div>
+        <div class="formrow">
+          <div>
+            <label>Gold cost</label>
+            <input id="rewardCost" type="number" min="10" step="10" value="100" required>
+          </div>
+          <div>
+            <label>Icon (emoji)</label>
+            <input id="rewardIcon" maxlength="4" value="🎁">
+          </div>
+        </div>
+        <button type="submit">✦ Add Reward</button>
+      </form>
+    </section>`;
+}
 
-    window.completeQuest = (id, reward) => {
-      let newExp = currentExp + 20;
-      let newLevel = currentLevel;
-      if (newExp >= expNeeded) {
-        newLevel++;
-        newExp -= expNeeded;
-        alert("LEVEL UP! You reached level " + newLevel);
-      }
-      set(ref(db, 'stats'), { gold: currentGold + reward, exp: newExp, level: newLevel });
-      remove(ref(db, `quests/${id}`));
-    };
+function render() {
+  const gold = state.stats.gold || 0;
+  const xp = state.stats.xp || 0;
+  const approved = state.tasks.filter(t => t.status === "approved").length;
+  const pending = state.tasks.filter(t => t.status === "submitted").length;
+  const active = state.tasks.filter(t => t.status === "active").length;
+  const level = Math.floor(xp / 250) + 1;
+  const progress = xp % 250;
 
-    window.deleteQuest = (id) => {
-      if (confirm("Delete this quest without completing it?")) {
-        remove(ref(db, `quests/${id}`));
-      }
-    };
+  $("gold").textContent = gold;
+  $("xp").textContent = xp;
+  $("level").textContent = level;
+  $("approved").textContent = approved;
+  $("progressText").textContent = `${progress} / 250 XP`;
+  $("progress").style.width = (progress / 250 * 100) + "%";
+  $("greeting").textContent = role === "giver" ? "Welcome, Quest Giver" : "Welcome, Adventurer";
 
-    window.addShopItem = () => {
-      const title = prompt("Reward Name (e.g. Pick the Movie):");
-      if (!title) return;
-      const desc = prompt("Short Description:");
-      const cost = parseInt(prompt("Gold Cost (e.g. 100):")) || 0;
-      push(ref(db, 'shop'), { title, desc, cost });
-    };
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
 
-    window.spendGold = (cost) => {
-      if (currentGold >= cost) {
-        set(ref(db, 'stats'), { gold: currentGold - cost, exp: currentExp, level: currentLevel });
-        alert("Item purchased!");
-      } else {
-        alert("Not enough Gold! Complete more quests.");
-      }
-    };
+  let view = "";
+  if (tab === "home") {
+    view = `
+      <div class="layout">
+        <div class="stack">
+          <h2 class="section-title">Your Active Adventures</h2>
+          ${state.tasks.filter(t => t.status !== "approved").map(taskCard).join("") || '<div class="empty">No active quests. The realm is at peace!</div>'}
+          <h2 class="section-title">Recently Completed</h2>
+          ${state.tasks.filter(t => t.status === "approved").slice(0, 3).map(taskCard).join("") || '<div class="empty">No approved quests yet.</div>'}
+        </div>
+        <aside class="stack">
+          <section class="card">
+            <h2 class="section-title">Guild Status</h2>
+            <p class="muted">${active} active · ${pending} awaiting approval · ${approved} approved</p>
+            <p class="muted">Gold and XP are awarded once the Quest Giver approves a submitted quest.</p>
+          </section>
+          ${role === "giver" ? questForm() : `<section class="card"><h2 class="section-title">Your Mission</h2><p class="muted">Complete a quest and submit it for your wife's approval. Then collect your rewards!</p></section>`}
+        </aside>
+      </div>`;
+  } else if (tab === "quests") {
+    view = role === "giver"
+      ? `<h2 class="section-title">Approval Chamber</h2>
+         <p class="muted">Review submitted work before awarding Gold and XP.</p>
+         <div class="stack">${state.tasks.filter(t => t.status === "submitted").map(taskCard).join("") || '<div class="empty">No submissions awaiting approval.</div>'}</div>
+         <h2 class="section-title" style="margin-top:22px">All Quests</h2>
+         <div class="stack">${state.tasks.map(taskCard).join("") || '<div class="empty">No quests yet.</div>'}</div>`
+      : `<h2 class="section-title">Your Quest Board</h2>
+         <div class="stack">${state.tasks.map(taskCard).join("") || '<div class="empty">No quests yet.</div>'}</div>`;
+  } else if (tab === "rewards") {
+    view = `
+      <h2 class="section-title">The Reward Shop</h2>
+      <p class="muted">Treasury balance: <strong style="color:var(--gold)">${gold} Gold</strong></p>
+      <div class="layout">
+        <div class="stack">
+          ${state.rewards.map(r => `
+            <article class="card reward">
+              <div>
+                <div style="font-size:24px">${esc(r.icon || "🎁")}</div>
+                <strong>${esc(r.name)}</strong>
+                <div class="muted">${esc(r.description)}</div>
+                <div style="color:var(--gold);margin-top:5px">${r.cost} Gold</div>
+              </div>
+              <div class="task-actions">
+                ${role === "giver"
+                  ? `<button class="danger sm" onclick="window.deleteReward('${r.id}')">Remove</button>`
+                  : `<button ${gold < r.cost ? "disabled" : ""} onclick="window.redeem('${r.id}')">Redeem</button>`}
+              </div>
+            </article>`).join("") || '<div class="empty">No rewards in the shop yet.</div>'}
+        </div>
+        <aside class="stack">
+          ${role === "giver" ? rewardForm() : ""}
+          <section class="card">
+            <h2 class="section-title">Redemption History</h2>
+            ${state.redeemed.map(r => `<p class="muted">${esc(r.icon || "✦")} ${esc(r.name)} (${r.cost}g) · ${esc(r.date)}</p>`).join("") || '<p class="muted">No rewards redeemed yet.</p>'}
+          </section>
+        </aside>
+      </div>`;
+  } else {
+    view = `
+      <h2 class="section-title">The Quest Chronicle</h2>
+      <p class="muted">A record of adventures completed together.</p>
+      <div class="stack">${state.tasks.filter(t => t.status === "approved").map(taskCard).join("") || '<div class="empty">Your story begins with the first completed quest.</div>'}</div>
+      <section class="card" style="margin-top:14px">
+        <strong>Lifetime summary</strong>
+        <p class="muted">${approved} approved quests · ${xp} XP earned · ${gold} Gold currently available</p>
+      </section>`;
+  }
 
-    window.deleteShopItem = (id) => {
-      if (confirm("Remove this item from the shop?")) {
-        remove(ref(db, `shop/${id}`));
-      }
-    };
-  </script>
+  $("view").innerHTML = view;
+}
+
+$("role").addEventListener("change", (e) => {
+  role = e.target.value;
+  localStorage.setItem("coupleQuestRole", role);
+  render();
+});
+
+$("tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-tab]");
+  if (b) {
+    tab = b.dataset.tab;
+    render();
+  }
+});
+</script>
 </body>
 </html>
-
-
